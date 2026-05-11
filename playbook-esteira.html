@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playbook Esteira SDR · SOMMA Multi-Family Office</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --somma-blue: #4D6571;
+  --somma-dark: #373C3C;
+  --somma-slate: #4B646F;
+  --somma-silver: #C3C4C6;
+  --somma-deep: #2E3E44;
+  --somma-mist: #6F8E9A;
+  --somma-frost: #E9EBF0;
+  --somma-gold: #CC8B15;
+  --gold-dark: #AA6F11;
+  --gold-light: #E2A849;
+  --font-main: 'Inter', 'Calibri', sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-main);
+  font-weight: 300;
+  color: var(--somma-blue);
+  background: var(--somma-frost);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============== HEADER ============== */
+.somma-header {
+  background: var(--somma-dark);
+  padding: 20px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+.somma-header .logo svg { height: 30px; width: auto; }
+.somma-header .meta {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.75rem;
+  font-weight: 200;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ============== HERO ============== */
+.hero {
+  background: linear-gradient(135deg, var(--somma-dark) 0%, var(--somma-deep) 100%);
+  color: white;
+  padding: 80px 48px 100px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 20px,
+    rgba(255,255,255,0.025) 20px,
+    rgba(255,255,255,0.025) 21px
+  );
+}
+.hero-inner { position: relative; max-width: 1080px; margin: 0 auto; }
+.hero .eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 22px;
+}
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 200;
+  font-style: italic;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  margin-bottom: 24px;
+}
+.hero h1 strong { font-weight: 400; font-style: normal; }
+.hero .lead {
+  font-size: 1.05rem;
+  font-weight: 200;
+  color: rgba(255,255,255,0.78);
+  max-width: 680px;
+  margin-bottom: 36px;
+}
+.hero .meta-info {
+  display: flex;
+  gap: 36px;
+  flex-wrap: wrap;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+.hero .meta-block { display: flex; flex-direction: column; gap: 4px; }
+.hero .meta-num {
+  font-size: 1.5rem;
+  font-weight: 200;
+  color: var(--gold-light);
+}
+.hero .meta-lbl {
+  font-size: 0.7rem;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+}
+
+/* ============== LAYOUT ============== */
+.main-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 48px;
+  padding: 48px;
+}
+
+/* ============== NAV LATERAL ============== */
+.nav-sidebar {
+  position: sticky;
+  top: 90px;
+  height: fit-content;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+}
+.nav-sidebar h4 {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--somma-mist);
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--somma-silver);
+}
+.nav-sidebar ul { list-style: none; padding: 0; }
+.nav-sidebar li {
+  margin-bottom: 2px;
+}
+.nav-sidebar a {
+  display: block;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: var(--somma-blue);
+  text-decoration: none;
+  border-radius: 4px;
+  border-left: 2px solid transparent;
+  transition: all 0.2s;
+}
+.nav-sidebar a:hover {
+  background: white;
+  border-left-color: var(--somma-gold);
+}
+.nav-sidebar a.active {
+  background: white;
+  border-left-color: var(--somma-gold);
+  color: var(--somma-dark);
+  font-weight: 500;
+}
+
+/* ============== CONTEÚDO ============== */
+.content { min-width: 0; }
+
+.section { margin-bottom: 72px; scroll-margin-top: 90px; }
+
+.section-header { margin-bottom: 32px; }
+.section-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--somma-gold);
+  margin-bottom: 12px;
+}
+.section h2 {
+  font-size: 2rem;
+  font-weight: 200;
+  color: var(--somma-blue);
+  letter-spacing: 0.02em;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+.divider-gold {
+  width: 48px;
+  height: 2px;
+  background: var(--somma-gold);
+  margin: 0 0 28px;
+}
+.section .intro {
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--somma-slate);
+  margin-bottom: 28px;
+  max-width: 720px;
+}
+
+/* ============== CARDS ============== */
+.card {
+  background: white;
+  border-radius: var(--radius-md);
+  padding: 28px 32px;
+  box-shadow: 0 2px 16px rgba(77,101,113,0.06);
+  margin-bottom: 20px;
+}
+.card-accent { border-left: 3px solid var(--somma-gold); }
+.card-dark {
+  background: var(--somma-dark);
+  color: rgba(255,255,255,0.92);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  margin-bottom: 20px;
+}
+.card-dark h3 {
+  color: var(--gold-light);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--somma-dark);
+  margin-bottom: 12px;
+}
+.card h4 {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--somma-blue);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  margin-top: 18px;
+}
+.card h4:first-child { margin-top: 0; }
+.card p { font-size: 0.93rem; color: var(--somma-slate); margin-bottom: 10px; }
+.card p:last-child { margin-bottom: 0; }
+.card strong { color: var(--somma-dark); font-weight: 700; }
+.card ul, .card ol { margin: 12px 0 16px 20px; }
+.card li { font-size: 0.92rem; color: var(--somma-slate); padding: 4px 0; }
+
+/* ============== FLUXO MACRO ============== */
+.flow-macro {
+  background: white;
+  border-radius: var(--radius-md);
+  padding: 36px;
+  margin-bottom: 28px;
+  box-shadow: 0 2px 16px rgba(77,101,113,0.06);
+  overflow-x: auto;
+}
+.flow-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  min-width: 720px;
+  position: relative;
+}
+.flow-step {
+  background: var(--somma-frost);
+  border-radius: var(--radius-sm);
+  padding: 16px 14px;
+  text-align: center;
+  position: relative;
+  border-top: 3px solid var(--somma-blue);
+}
+.flow-step.fase-5 { border-top-color: var(--somma-gold); }
+.flow-step .fase-num {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--somma-mist);
+  text-transform: uppercase;
+}
+.flow-step .fase-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--somma-dark);
+  margin: 6px 0 8px;
+  line-height: 1.3;
+}
+.flow-step .fase-meta {
+  font-size: 0.7rem;
+  color: var(--somma-slate);
+  line-height: 1.4;
+}
+.flow-step .fase-time {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--somma-gold);
+  margin-top: 6px;
+  letter-spacing: 0.05em;
+}
+.flow-optional {
+  margin-top: 14px;
+  background: linear-gradient(135deg, var(--somma-deep), var(--somma-dark));
+  color: white;
+  padding: 14px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 300;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+.flow-optional strong {
+  color: var(--gold-light);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* ============== TABELAS ============== */
+.table-card {
+  background: white;
+  border-radius: var(--radius-md);
+  padding: 0;
+  margin: 16px 0 20px;
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(77,101,113,0.06);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+thead {
+  background: var(--somma-dark);
+  color: white;
+}
+th {
+  text-align: left;
+  padding: 14px 18px;
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+td {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--somma-frost);
+  color: var(--somma-slate);
+  font-weight: 300;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--somma-frost); }
+
+/* ============== E-MAIL CARDS (EDITÁVEIS) ============== */
+.email-card {
+  background: white;
+  border-radius: var(--radius-md);
+  margin-bottom: 28px;
+  box-shadow: 0 4px 20px rgba(77,101,113,0.08);
+  overflow: hidden;
+  border-top: 3px solid var(--somma-gold);
+}
+.email-header {
+  background: var(--somma-frost);
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid var(--somma-silver);
+}
+.email-id {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.email-id .number {
+  background: var(--somma-blue);
+  color: white;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+.email-id .label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--somma-dark);
+}
+.email-id .meta {
+  font-size: 0.75rem;
+  color: var(--somma-mist);
+  letter-spacing: 0.05em;
+}
+.email-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn-mini {
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 4px;
+  border: 1px solid var(--somma-silver);
+  background: white;
+  color: var(--somma-blue);
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: all 0.15s;
+  font-family: var(--font-main);
+}
+.btn-mini:hover {
+  background: var(--somma-blue);
+  color: white;
+  border-color: var(--somma-blue);
+}
+.btn-mini.btn-copy {
+  background: var(--somma-gold);
+  color: white;
+  border-color: var(--somma-gold);
+}
+.btn-mini.btn-copy:hover { background: var(--gold-dark); border-color: var(--gold-dark); }
+.btn-mini.btn-reset { color: var(--somma-mist); }
+
+.email-body { padding: 24px 28px; }
+.email-field { margin-bottom: 18px; }
+.email-field-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--somma-mist);
+  margin-bottom: 6px;
+}
+.editable {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px dashed transparent;
+  border-radius: 4px;
+  font-family: var(--font-main);
+  font-weight: 300;
+  color: var(--somma-dark);
+  background: transparent;
+  resize: vertical;
+  outline: none;
+  transition: all 0.2s;
+  line-height: 1.6;
+}
+.editable:hover {
+  background: var(--somma-frost);
+  border-color: var(--somma-silver);
+}
+.editable:focus {
+  background: white;
+  border: 1px solid var(--somma-gold);
+  border-style: solid;
+  box-shadow: 0 0 0 3px rgba(204,139,21,0.1);
+}
+.editable.subject {
+  font-size: 1rem;
+  font-weight: 500;
+}
+.editable.preview {
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--somma-slate);
+}
+.editable.body {
+  font-size: 0.92rem;
+  min-height: 180px;
+  white-space: pre-wrap;
+}
+.editable.signature {
+  font-size: 0.85rem;
+  min-height: 80px;
+  white-space: pre-wrap;
+  color: var(--somma-slate);
+  border-top: 1px solid var(--somma-frost);
+  padding-top: 16px;
+  margin-top: 8px;
+}
+textarea.editable { display: block; }
+
+.notes-strategic {
+  background: var(--somma-frost);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  margin-top: 16px;
+  font-size: 0.83rem;
+  color: var(--somma-slate);
+  line-height: 1.6;
+}
+.notes-strategic strong {
+  display: block;
+  color: var(--somma-blue);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+/* ============== PRINCÍPIOS ============== */
+.principles {
+  background: linear-gradient(135deg, var(--somma-dark) 0%, var(--somma-deep) 100%);
+  color: white;
+  border-radius: var(--radius-md);
+  padding: 36px 40px;
+}
+.principles h3 {
+  color: var(--gold-light);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.principles ol {
+  list-style: none;
+  counter-reset: principle;
+  padding: 0;
+}
+.principles li {
+  counter-increment: principle;
+  position: relative;
+  padding: 10px 0 10px 44px;
+  font-size: 0.92rem;
+  font-weight: 200;
+  color: rgba(255,255,255,0.88);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.principles li:last-child { border-bottom: none; }
+.principles li::before {
+  content: counter(principle, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  letter-spacing: 0.05em;
+}
+
+/* ============== FLOATING TOOLBAR ============== */
+.toolbar {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 200;
+  background: var(--somma-dark);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  display: flex;
+  gap: 8px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  align-items: center;
+}
+.toolbar .save-indicator {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.6);
+  padding: 0 8px;
+  letter-spacing: 0.04em;
+}
+.toolbar .save-indicator.saved { color: var(--gold-light); }
+.toolbar-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  font-family: var(--font-main);
+  font-weight: 500;
+  font-size: 0.72rem;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: all 0.15s;
+}
+.toolbar-btn:hover {
+  background: var(--somma-gold);
+  border-color: var(--somma-gold);
+}
+
+/* ============== NOTIFICATION ============== */
+.notification {
+  position: fixed;
+  top: 90px;
+  right: 24px;
+  background: var(--somma-dark);
+  color: white;
+  padding: 14px 22px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--somma-gold);
+  font-size: 0.85rem;
+  font-weight: 300;
+  z-index: 300;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.25s ease;
+  pointer-events: none;
+}
+.notification.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============== FOOTER ============== */
+.footer {
+  background: var(--somma-dark);
+  color: rgba(255,255,255,0.55);
+  padding: 32px 48px;
+  font-size: 0.78rem;
+  font-weight: 200;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+.footer strong { color: white; font-weight: 700; }
+
+/* ============== RESPONSIVE ============== */
+@media (max-width: 900px) {
+  .main-wrapper { grid-template-columns: 1fr; padding: 32px 24px; gap: 32px; }
+  .nav-sidebar { position: static; max-height: none; }
+  .nav-sidebar ul { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nav-sidebar li { margin: 0; }
+  .nav-sidebar a { padding: 6px 10px; font-size: 0.75rem; }
+  .somma-header { padding: 16px 24px; }
+  .hero { padding: 48px 24px 64px; }
+  .toolbar { bottom: 16px; right: 16px; padding: 10px 12px; flex-wrap: wrap; }
+  .toolbar-btn { font-size: 0.65rem; padding: 6px 10px; }
+}
+@media (max-width: 600px) {
+  .flow-grid { grid-template-columns: repeat(3, 1fr); }
+  .email-header { padding: 14px 18px; }
+  .email-body { padding: 18px 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============== HEADER ============== -->
+<header class="somma-header">
+  <div class="logo">
+    <svg id="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 297.54 128.68">
+      <defs><style>.cls-h { fill: #ffffff; }</style></defs>
+      <g>
+        <g>
+          <path class="cls-h" d="M98.42,85.94c.04.11.08.21.12.32.04-.11.08-.22.13-.32s.09-.2.15-.31l2.9-5.27c.05-.09.11-.15.16-.17.06-.02.14-.03.24-.03h.86v8.57h-1.02v-6.3c0-.08,0-.17,0-.27,0-.1,0-.19.02-.29l-2.94,5.36c-.1.18-.24.27-.42.27h-.17c-.18,0-.32-.09-.42-.27l-3-5.38c.01.1.02.21.03.31,0,.1,0,.19,0,.28v6.3h-1.02v-8.57h.86c.1,0,.18.01.24.03.06.02.11.08.16.17l2.96,5.28c.06.1.1.2.15.3Z"/>
+          <path class="cls-h" d="M109.45,87.82c.35,0,.67-.06.95-.18.28-.12.52-.29.71-.5.19-.22.34-.47.44-.77.1-.3.15-.63.15-.99v-5.21h1.15v5.21c0,.49-.08.95-.24,1.38-.16.42-.38.79-.68,1.1-.29.31-.65.55-1.07.73-.42.18-.9.26-1.42.26s-1-.09-1.42-.26c-.42-.18-.78-.42-1.08-.73-.3-.31-.52-.68-.68-1.1-.16-.42-.24-.88-.24-1.38v-5.21h1.15v5.2c0,.36.05.69.15.99.1.3.25.56.44.77.19.22.43.38.71.5.28.12.6.18.95.18Z"/>
+          <path class="cls-h" d="M117.06,87.76h3.71v.97h-4.87v-8.57h1.16v7.6Z"/>
+          <path class="cls-h" d="M127.91,80.17v.98h-2.77v7.6h-1.16v-7.6h-2.78v-.98h6.71Z"/>
+          <path class="cls-h" d="M131.56,88.74h-1.16v-8.57h1.16v8.57Z"/>
+          <path class="cls-h" d="M134.47,84.7h2.95v.9h-2.95v-.9Z"/>
+          <path class="cls-h" d="M145.39,80.17v.95h-4.12v3h3.52v.95h-3.52v3.68h-1.17v-8.57h5.28Z"/>
+          <path class="cls-h" d="M154.2,88.74h-.9c-.1,0-.19-.03-.25-.08-.06-.05-.11-.12-.14-.2l-.8-2.07h-3.85l-.8,2.07c-.03.07-.08.14-.14.19s-.15.08-.25.08h-.9l3.43-8.57h1.18l3.43,8.57ZM148.58,85.56h3.2l-1.35-3.49c-.09-.22-.17-.48-.26-.81-.04.16-.09.31-.13.45-.04.14-.08.26-.12.36l-1.35,3.48Z"/>
+          <path class="cls-h" d="M160.7,85.94c.04.11.08.21.12.32.04-.11.08-.22.13-.32.04-.1.09-.2.15-.31l2.9-5.27c.05-.09.11-.15.16-.17.06-.02.14-.03.24-.03h.86v8.57h-1.02v-6.3c0-.08,0-.17,0-.27,0-.1,0-.19.02-.29l-2.94,5.36c-.1.18-.24.27-.42.27h-.17c-.18,0-.32-.09-.42-.27l-3-5.38c.01.1.02.21.03.31,0,.1,0,.19,0,.28v6.3h-1.02v-8.57h.85c.1,0,.18.01.24.03.06.02.11.08.16.17l2.96,5.28c.06.1.11.2.15.3Z"/>
+          <path class="cls-h" d="M169.77,88.74h-1.16v-8.57h1.16v8.57Z"/>
+          <path class="cls-h" d="M174.28,87.76h3.71v.97h-4.87v-8.57h1.16v7.6Z"/>
+          <path class="cls-h" d="M182.35,85.33v3.41h-1.15v-3.41l-3.14-5.16h1.02c.1,0,.19.03.25.08s.11.12.16.19l1.96,3.33c.08.14.15.27.2.39.05.12.1.24.15.36.04-.12.09-.25.14-.37s.12-.25.2-.39l1.96-3.33c.04-.06.08-.12.15-.18.06-.06.14-.09.24-.09h1.03l-3.15,5.16Z"/>
+          <path class="cls-h" d="M198.95,84.46c0,.64-.1,1.23-.31,1.77s-.49,1-.86,1.38-.82.69-1.34.9-1.1.32-1.73.32-1.2-.11-1.72-.32c-.52-.21-.96-.51-1.33-.9s-.66-.85-.86-1.38-.31-1.13-.31-1.77.1-1.23.31-1.77.49-1,.86-1.39c.37-.39.82-.69,1.33-.91.52-.22,1.09-.32,1.72-.32s1.21.11,1.73.32c.52.22.97.52,1.34.91.37.39.66.85.86,1.39s.31,1.13.31,1.77ZM197.76,84.46c0-.53-.07-1-.22-1.42-.14-.42-.35-.77-.61-1.06-.26-.29-.58-.51-.96-.67-.38-.16-.79-.23-1.26-.23s-.88.08-1.25.23c-.37.15-.69.38-.96.67s-.47.64-.61,1.06-.22.89-.22,1.42.07,1,.22,1.41.35.77.61,1.06.59.51.96.66c.38.15.79.23,1.25.23s.88-.08,1.26-.23c.37-.15.69-.38.96-.66.26-.29.47-.64.61-1.06.14-.42.22-.89.22-1.41Z"/>
+          <path class="cls-h" d="M206.87,80.17v.95h-4.12v3h3.52v.95h-3.52v3.68h-1.17v-8.57h5.28Z"/>
+          <path class="cls-h" d="M214.69,80.17v.95h-4.12v3h3.52v.95h-3.52v3.68h-1.17v-8.57h5.28Z"/>
+          <path class="cls-h" d="M218.61,88.74h-1.16v-8.57h1.16v8.57Z"/>
+          <path class="cls-h" d="M228,86.97c.06,0,.12.03.17.08l.46.5c-.35.41-.78.72-1.28.95-.5.23-1.1.34-1.81.34-.62,0-1.18-.11-1.68-.32-.5-.21-.93-.51-1.29-.9s-.63-.85-.83-1.38c-.2-.54-.29-1.13-.29-1.78s.1-1.24.31-1.78c.21-.54.5-1,.88-1.39.38-.39.83-.69,1.36-.9.53-.21,1.11-.32,1.75-.32s1.17.1,1.63.29.86.46,1.22.8l-.38.53s-.06.07-.1.1-.09.04-.16.04c-.05,0-.11-.02-.16-.06-.06-.04-.13-.08-.21-.14-.08-.06-.17-.12-.28-.18-.11-.06-.23-.12-.38-.18-.15-.06-.32-.1-.51-.14-.2-.04-.42-.06-.68-.06-.46,0-.88.08-1.26.24s-.71.38-.98.67c-.27.29-.49.65-.64,1.06s-.23.89-.23,1.41.08,1.01.23,1.43.36.77.63,1.06c.27.29.58.51.94.66.36.15.75.23,1.17.23.26,0,.48-.01.69-.04.2-.03.39-.08.57-.14.17-.06.34-.14.48-.24.15-.1.3-.21.45-.35.07-.06.13-.09.2-.09Z"/>
+          <path class="cls-h" d="M236.48,80.17v.95h-4.12v2.85h3.33v.91h-3.33v2.92h4.12v.95h-5.28v-8.57h5.28Z"/>
+        </g>
+        <g>
+          <path class="cls-h" d="M219.7,47.04l-11.49,25.84h2.57c1.77,0,3.3-1.08,3.93-2.62l1.01-2.26h5.73c2.45-.18,4.43-2.12,4.68-4.55h-8.39l4.61-10.38,7.62,17.15h0c.63,1.56,2.16,2.66,3.93,2.66h2.59l-11.49-25.84h-5.3Z"/>
+          <path class="cls-h" d="M130.38,46.55c-7.43,0-13.45,6.02-13.45,13.45s6.02,13.45,13.45,13.45,13.45-6.02,13.45-13.45-6.02-13.45-13.45-13.45ZM130.41,68.72c-4.73,0-8.58-3.83-8.58-8.57s3.84-8.57,8.58-8.57,8.57,3.84,8.57,8.57-3.84,8.57-8.57,8.57Z"/>
+          <path class="cls-h" d="M99.87,68c-.79-.35-1.67-.56-2.6-.56-1.16,0-2.25.32-3.18.86.03.06.06.11.09.16,0,0,0,0,0,0,.01.02.03.05.04.07.63,1.15,1.43,2.02,2.31,2.69.04.03.07.05.11.08.12.09.25.18.37.26.1.07.2.14.31.2,0,0,.01,0,.02.01.23.14.47.27.72.39.02,0,.04.02.06.03.18.09.37.17.56.25.1.04.2.08.3.12.07.03.13.05.19.08,2.14.78,4.09.77,4.48.79h0c.33.01.66.02,1,.02,5.66-.03,10.67-2.43,10.67-8.1,0-6.06-4.94-7.43-10.23-8.09-3.05-.36-5.66-.99-5.66-3.2,0-1.89,1.7-3.37,5.26-3.37,1.15,0,2.53.36,3.21.6,1.04.36,1.38.4,2.04.49,2.31.33,4.18-.95,4.18-.95-2.06-3.33-5.88-4.32-9.58-4.32-4.68.04-9.83,2.18-9.83,7.4,0,5.7,4.79,7.08,9.98,7.69,3.37.36,5.87,1.35,5.87,3.74,0,2.76-2.83,3.81-5.84,3.81-1.34,0-2.62-.21-3.74-.68"/>
+          <path class="cls-h" d="M169.28,47.06h0c-.48,0-.91.24-1.17.6h0l-7.65,10.51-7.63-10.49c-.26-.37-.69-.62-1.18-.62h-4.87v25.83h0c2.68,0,4.85-2.17,4.87-4.85h0v-13.93l8.69,11.85,8.92-11.8v13.87c0,2.69,2.18,4.86,4.87,4.86h0v-25.83h-4.84Z"/>
+          <path class="cls-h" d="M201.11,47.06h0c-.48,0-.9.24-1.17.6h0l-7.64,10.51-7.63-10.49c-.26-.37-.69-.62-1.18-.62h-4.87v25.83h0c2.68,0,4.85-2.17,4.86-4.85h0v-13.93l8.68,11.85,8.92-11.8v13.87c0,2.69,2.18,4.86,4.87,4.86h0v-25.83h-4.84Z"/>
+        </g>
+      </g>
+      <g>
+        <path class="cls-h" d="M51.9,56.35h0s-5.4,18.83-5.4,18.83l-3.91,13.67c6.46.06,12.44-4.17,14.31-10.68h0s5.4-18.83,5.4-18.83l3.92-13.66h-.15c-6.41,0-12.31,4.21-14.17,10.68"/>
+        <path class="cls-h" d="M67.78,45.85h0s-5.39,18.84-5.39,18.84l-3.92,13.66c6.47.06,12.45-4.16,14.31-10.68h0s5.41-18.76,5.41-18.76l3.92-13.66c-.1,0-.2,0-.3,0-6.36,0-12.19,4.2-14.03,10.61"/>
+        <path class="cls-h" d="M29.61,78.34h14.35l4.04-14.18s-6.81,9.38-18.39,14.18"/>
+        <path class="cls-h" d="M80.74,45.62l-4.04,14.19s6.81-9.38,18.39-14.19h-14.35Z"/>
+      </g>
+    </svg>
+  </div>
+  <div class="meta">Playbook · Esteira SDR · v1.0</div>
+</header>
+
+<!-- ============== HERO ============== -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Estratégia-mãe · Documento Operacional</span>
+    <h1>A esteira que transforma<br><strong>dossiê em reunião.</strong></h1>
+    <p class="lead">Cinco fases obrigatórias e uma camada opcional, conduzidas pela Nicole, sustentadas por dossiês individuais gerados pelo André e operacionalizadas via Apollo e RD Station. Documento replicável, com cada e-mail editável e salvamento automático.</p>
+    <div class="meta-info">
+      <div class="meta-block"><span class="meta-num">5</span><span class="meta-lbl">Fases obrigatórias</span></div>
+      <div class="meta-block"><span class="meta-num">14d</span><span class="meta-lbl">Cadência de e-mail</span></div>
+      <div class="meta-block"><span class="meta-num">20'</span><span class="meta-lbl">Call SDR</span></div>
+      <div class="meta-block"><span class="meta-num">10-15</span><span class="meta-lbl">Cards/semana</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== MAIN ============== -->
+<div class="main-wrapper">
+
+  <!-- NAV SIDEBAR -->
+  <aside class="nav-sidebar">
+    <h4>Índice</h4>
+    <ul>
+      <li><a href="#visao-geral" class="nav-link">Visão geral</a></li>
+      <li><a href="#fase-1" class="nav-link">Fase 1 · Geração de Lista</a></li>
+      <li><a href="#fase-2" class="nav-link">Fase 2 · Aquecimento E-mail</a></li>
+      <li><a href="#emails" class="nav-link">→ E-mails editáveis</a></li>
+      <li><a href="#fase-3" class="nav-link">Fase 3 · Última Cortesia</a></li>
+      <li><a href="#fase-4" class="nav-link">Fase 4 · Call SDR</a></li>
+      <li><a href="#fase-5" class="nav-link">Fase 5 · Reunião André</a></li>
+      <li><a href="#video" class="nav-link">Camada opcional · Vídeo</a></li>
+      <li><a href="#metricas" class="nav-link">Métricas e KPIs</a></li>
+      <li><a href="#operacao" class="nav-link">Operação semanal</a></li>
+      <li><a href="#principios" class="nav-link">Princípios</a></li>
+    </ul>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- ============== VISÃO GERAL ============== -->
+    <section id="visao-geral" class="section">
+      <div class="section-header">
+        <span class="section-tag">Visão geral</span>
+        <h2>O fluxo macro da esteira</h2>
+        <div class="divider-gold"></div>
+        <p class="intro">Cinco fases lineares, conduzidas pela Nicole, do lead frio à reunião com o executivo. Cada fase tem entrada, saída, dono e ferramenta definidos.</p>
+      </div>
+
+      <div class="flow-macro">
+        <div class="flow-grid">
+          <div class="flow-step">
+            <span class="fase-num">Fase 1</span>
+            <div class="fase-name">Geração de Lista</div>
+            <div class="fase-meta">André<br>Inteligência de dados</div>
+            <span class="fase-time">0,5–1 dia/lead</span>
+          </div>
+          <div class="flow-step">
+            <span class="fase-num">Fase 2</span>
+            <div class="fase-name">Aquecimento E-mail</div>
+            <div class="fase-meta">Nicole<br>Apollo</div>
+            <span class="fase-time">14 dias</span>
+          </div>
+          <div class="flow-step">
+            <span class="fase-num">Fase 3</span>
+            <div class="fase-name">Última Cortesia</div>
+            <div class="fase-meta">Nicole<br>WhatsApp + Ligação</div>
+            <span class="fase-time">2 dias</span>
+          </div>
+          <div class="flow-step">
+            <span class="fase-num">Fase 4</span>
+            <div class="fase-name">Call SDR</div>
+            <div class="fase-meta">Nicole<br>Google Meet</div>
+            <span class="fase-time">20 min</span>
+          </div>
+          <div class="flow-step fase-5">
+            <span class="fase-num">Fase 5</span>
+            <div class="fase-name">Reunião André</div>
+            <div class="fase-meta">André<br>RD Station handoff</div>
+            <span class="fase-time">1 hora</span>
+          </div>
+        </div>
+        <div class="flow-optional">
+          <strong>Camada opcional</strong>
+          Vídeo (Loom personalizado tier 1 · OU · Institucional como resposta) — acionado por gatilho, fora da cadência automática
+        </div>
+      </div>
+
+      <div class="card card-accent">
+        <h3>Indicadores macro esperados</h3>
+        <p>Operando com 10–15 cards/semana e cadência plena, os números esperados são:</p>
+        <ul>
+          <li><strong>Cadência → engajamento (clique, resposta, vídeo):</strong> 25–35%</li>
+          <li><strong>Cadência → call SDR aceita:</strong> 8–15%</li>
+          <li><strong>Call SDR → SQL (reunião André):</strong> 4–8%</li>
+          <li><strong>SQL → cliente fechado:</strong> 1–3% do volume inicial</li>
+          <li><strong>Em regime:</strong> ~10 calls SDR/semana · ~4–6 reuniões com André/mês · ~1–2 clientes novos/mês</li>
+        </ul>
+        <p>Esses números são realistas pra outbound consultivo de <em>wealth management</em>. Taxa absoluta menor que SaaS B2B, mas LTV imensamente maior.</p>
+      </div>
+    </section>
+
+    <!-- ============== FASE 1 ============== -->
+    <section id="fase-1" class="section">
+      <div class="section-header">
+        <span class="section-tag">Fase 1</span>
+        <h2>Geração de Lista</h2>
+        <div class="divider-gold"></div>
+        <p class="intro">André gera card individual por lead. Kauana revisa antes de entrar na esteira. Sem card aprovado, sem cadência.</p>
+      </div>
+
+      <div class="card card-accent">
+        <h4>Responsável e formato</h4>
+        <p><strong>Responsável:</strong> André Finguer · <strong>Output:</strong> card HTML individual no formato <code>prospectawealth-cards/card-[nome-familia].html</code> · <strong>Aprovação:</strong> Kauana (5 min de revisão por card)</p>
+        <h4>Campos mínimos obrigatórios no card</h4>
+        <ul>
+          <li>Identificação · nome da família/empresa, localização (cidade/SC), setor</li>
+          <li>Decisores · nome completo, idade, cargo, e-mail principal verificado</li>
+          <li>Sucessores (se houver) · nome, idade, participação societária</li>
+          <li>Empresas ativas · nome, ano de fundação, CNAE, sócios, % participação</li>
+          <li>Holdings/veículos patrimoniais · nome, ano, capital, sócios</li>
+          <li>Trajetória temporal · sequência cronológica das fundações</li>
+          <li>Recomendação de contato primário</li>
+        </ul>
+        <h4>Lote semanal recomendado</h4>
+        <p>10 a 15 cards novos por semana. Mais que isso, a personalização cai de qualidade. Menos, o pipeline esfria.</p>
+      </div>
+    </section>
+
+    <!-- ============== FASE 2 — AQUECIMENTO E-MAIL ============== -->
+    <section id="fase-2" class="section">
+      <div class="section-header">
+        <span class="section-tag">Fase 2</span>
+        <h2>Aquecimento por E-mail</h2>
+        <div class="divider-gold"></div>
+        <p class="intro">Cinco e-mails em catorze dias, disparados via Apollo, assinados pela Nicole. Cadência personalizada por lead — não template massivo.</p>
+      </div>
+
+      <div class="card card-accent">
+        <h4>Ferramenta e remetente</h4>
+        <p><strong>Plataforma:</strong> Apollo.io (envio, sequência automatizada, tracking) · <strong>Remetente:</strong> Nicole Lermen · <strong>E-mail:</strong> a definir no domínio Somma</p>
+        <h4>Pré-requisito técnico crítico</h4>
+        <p>Antes do primeiro disparo, o domínio precisa de: SPF, DKIM e DMARC configurados; aquecimento de 2–3 semanas via Apollo ou Instantly (10 e-mails/dia na semana 1, 30 na semana 2, 50+ a partir da semana 3). <strong>Pular essa etapa = cadência inteira em spam.</strong></p>
+        <h4>Estrutura da cadência</h4>
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead><tr><th style="width:60px;">#</th><th style="width:80px;">Dia</th><th>Função narrativa</th><th>CTA principal</th></tr></thead>
+          <tbody>
+            <tr><td><strong>E1</strong></td><td>D+0</td><td>Reconhecimento específico</td><td>Pergunta aberta</td></tr>
+            <tr><td><strong>E2</strong></td><td>D+3</td><td>Provocação técnica (3 perguntas)</td><td>Sem CTA forte</td></tr>
+            <tr><td><strong>E3</strong></td><td>D+7</td><td>Convite à call com lastro</td><td>Agendamento direto</td></tr>
+            <tr><td><strong>E4</strong></td><td>D+10</td><td>Reforço pelo ângulo oposto</td><td>Resposta / agendamento</td></tr>
+            <tr><td><strong>E5</strong></td><td>D+14</td><td>Break-up honesto</td><td>Pequeno pedido de resposta</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h4>Timing de envio</h4>
+        <p><strong>Dias permitidos:</strong> terça, quarta, quinta · <strong>Segunda:</strong> só após 10h · <strong>Sexta:</strong> só de manhã · <strong>Fim de semana:</strong> nunca</p>
+        <p><strong>Horários ideais:</strong> 7h30–8h30 (antes das reuniões) · 11h30–12h00 (antes do almoço) · 17h00–18h30 (depois das reuniões)</p>
+        <p><strong>Horários ruins:</strong> 9h–11h30 e 14h–17h (em reunião) · após 20h (parece desespero)</p>
+        <h4>Regras de pausa automática</h4>
+        <ul>
+          <li>Lead responde qualquer coisa → pausa, vira tarefa manual da Nicole</li>
+          <li>Lead agenda call pelo link Google → pausa, entra no fluxo de reunião</li>
+          <li>Lead clica em "remover" → pausa, opt-out marcado</li>
+          <li>3 bounces consecutivos → pausa, e-mail inválido, devolve pro André</li>
+          <li>Lead clica vídeo E3 mas não agenda → <strong>não pausa</strong>, marca como "lead quente — atenção redobrada no E4"</li>
+        </ul>
+        <h4>Variáveis Apollo (custom fields)</h4>
+        <p><code>{{first_name}}</code> · <code>{{family_name}}</code> · <code>{{holding_name}}</code> · <code>{{holding_year}}</code> · <code>{{years_since_holding}}</code> · <code>{{main_company}}</code> · <code>{{main_company_year}}</code> · <code>{{region_sc}}</code> · <code>{{sector}}</code> · <code>{{patriarch_name}}</code> · <code>{{successor_name}}</code></p>
+      </div>
+    </section>
+
+    <!-- ============== E-MAILS EDITÁVEIS ============== -->
+    <section id="emails" class="section">
+      <div class="section-header">
+        <span class="section-tag">Templates editáveis</span>
+        <h2>Os 5 e-mails da cadência</h2>
+        <div class="divider-gold"></div>
+        <p class="intro">Cada campo é editável. As alterações são salvas automaticamente no navegador. Use os botões individuais pra copiar pro Apollo ou resetar ao original.</p>
+      </div>
+
+      <!-- E1 -->
+      <article class="email-card" data-email="e1">
+        <header class="email-header">
+          <div class="email-id">
+            <span class="number">1</span>
+            <div>
+              <div class="label">E1 · Reconhecimento</div>
+              <span class="meta">D+0 · Função: gancho específico</span>
+            </div>
+          </div>
+          <div class="email-actions">
+            <button class="btn-mini btn-copy" data-action="copy" data-target="e1">Copiar tudo</button>
+            <button class="btn-mini btn-reset" data-action="reset" data-target="e1">Resetar</button>
+          </div>
+        </header>
+        <div class="email-body">
+          <div class="email-field">
+            <label class="email-field-label">Assunto</label>
+            <input type="text" class="editable subject" data-field="e1-subject" value="uma observação sobre a {{holding_name}}">
+          </div>
+          <div class="email-field">
+            <label class="email-field-label">Preview text</label>
+            <input type="text" class="editable preview" data-field="e1-preview" value="vi a estrutura e queria te trazer uma leitura">
+          </div>
+          <div class="email-field">
+            <label class="email-field-label">Corpo do e-mail</label>
+            <textarea class="editable body" data-field="e1-body" rows="12">{{first_name}}, boa tarde.
+
+Trabalho com o André Finguer, da SOMMA. Ele me pediu pra mapear famílias do {{region_sc}} com holdings constituídas no início dos anos 2000 — período em que muitas famílias empreendedoras organizaram patrimônio pela primeira vez. A {{holding_name}} entrou no mapa.
+
+O ponto que ele queria que eu te trouxesse não é sobre a holding em si — é sobre o tempo. {{years_since_holding}} anos sem revisão estrutural é incomum.
+
+Você lidera essa gestão hoje?</textarea>
+          </div>
+          <div class="email-field">
+            <label class="email-field-label">Assinatura</label>
+            <textarea class="editable signature" data-field="e1-signature" rows="4">Nicole Lermen
+SOMMA Multi-Family Office
++55 47 [telefone] · sommamfo.com.br</textarea>
+          </div>
+          <div class="notes-strategic">
+            <strong>Notas estratégicas</strong>
+            Nenhum pitch, nenhuma menção a serviço. Pergunta final é genuína — quer extrair se o lead é decisor ou se quem decide é outra pessoa. "Entrou no mapa" sinaliza curadoria, não envio em massa. "Não foi a holding, foi o tempo" é a frase-isca que força o lead a pensar "espera, será que está desatualizada?"
+          </div>
+        </div>
+      </article>
+
+      <!-- E2 -->
+      <article class="email-card" data-email="e2">
+        <header class="email-header">
+          <div class="email-id">
+            <span class="number">2</span>
+            <div>
+              <div class="label">E2 · Provocação técnica</div>
+              <span class="meta">D+3 · Função: 3 perguntas que desinstalam certeza</span>
+            </div>
+          </div>
+          <div class="email-actions">
+            <button class="btn-mini btn-copy" data-action="copy" data-target="e2">Copiar tudo</button>
+            <button class="btn-mini btn-reset" data-action="reset" data-target="e2">Resetar</button>
+          </div>
+        </header>
+        <div class="email-body">
+          <div class="email-field">
+            <label class="email-field-label">Assunto</label>
+            <input type="text" class="editable subject" data-field="e2-subject" value="três perguntas">
+          </div>
+          <div class="email-field">
+            <label class="email-field-label">Preview text</label>
+            <input type="text" class="editable preview" data-field="e2-preview" value="sobre o que mudou desde {{holding_year}}">
+          </div>
+          <div class="email-field">
+            <label class="email-field-label">Corpo do e-mail</label>
+            <textarea class="editable body" data-field="e2-body" rows="14">{{first_name}},
+
+Não recebi resposta ao primeiro e-mail. Tudo bem — sei que e-mail frio compete com muita coisa.
+
+O André Finguer me pediu pra te mandar três perguntas que ele faz a famílias com estrutura similar à de vocês. Você decide se vale conversar depois delas.
+
+Quando a {{holding_name}} foi constituída em {{holding_year}}, qual era a estratégia de sucessão prevista? Ela continua válida hoje?
+
+A divisão societária atual reflete o papel de cada herdeiro no negócio, ou foi feita proporcional sem considerar engajamento?
+
+Existe acordo de sócios entre vocês da segunda geração?
+
+Se alguma dessas perguntas te incomodar, o motivo provavelmente já é resposta.</textarea>
+          </div>
+          <div class="email-field">
+            <label class="email-field-label">Assinatura</label>
+            <textarea class="editable signature" data-field="e2-signature" rows="4">Nicole Lermen
+SOMMA Multi-Family Office
++55 47 [telefone] · sommamfo.com.br</textarea>
+          </div>
+          <div class="notes-strategic">
+            <strong>Notas estratégicas</strong>
+            "Se te incomodar, o motivo já é resposta" é a frase mais importante da cadência inteira — faz o lead admitir pra si mesmo, sozinho, que tem dor. As três perguntas são desconfortáveis de propósito. A segunda (divisão proporcional sem considerar engajamento) atinge a dor universal de família empresária. Zero CTA — apenas plantar pergunta. Funciona mesmo se ele não responder: fica na cabeça dele.
+          </div>
+        </div>
+      </article>
+
+      <!-- E3 -->
+      <article class="email-card" data-email="e3">
+        <header class="email-header">
+          <div class="email-id">
+            <span class="number">3</span>
+            <div>
+              <div class="label">E3 · Convite com lastro</div>
+              <span class="meta">D+7 · Função: CTA principal de agendamento</span>
+            </div>
+          </div>
+          <div class="email-actions">
+            <button class="btn-mini btn-copy" data-action="copy" data-target="e3">Copiar tudo</button>
+            <button class="btn-mini btn-reset" data-action="reset" data-target="e3">Resetar</button>
+          </div>
+        </header>
+        <div class="email-body">
+          <div class="email-field">
+            <label class="email-field-label">Assunto</label>
+            <input type="text" class="editable subject" data-field="e3-subject" value="conversa de 20 minutos">
+          </div>
+          <div class="email-field">
+            <label class="email-field-label">Preview text</label>
+            <input type="text" class="editable preview" data-field="e3-preview" value="sobre o próximo passo da {{holding_name}}">
+          </div>
+          <div class="email-field">
+            <label class="email-field-label">Corpo do e-mail</label>
+            <textarea class="editable body" data-field="e3-body" rows="14">{{first_name}},
+
+O André Finguer me pediu pra te trazer, em uma frase, o que ele faria com uma estrutura como a de vocês: revisão societária à luz de quem realmente toca o negócio hoje, governança formal entre os herdeiros, e gestão dos ativos sob lente patrimonial — não apenas operacional.
+
+Proponho uma conversa de 20 minutos comigo, antes dele. É pra eu entender se faz sentido a apresentação.
+
+[BOTÃO: AGENDAR 20 MINUTOS] — link Google
+
+Se preferir, responde aqui com um horário.</textarea>
+          </div>
+          <div class="email-field">
+            <label class="email-field-label">Assinatura</label>
+            <textarea class="editable signature" data-field="e3-signature" rows="4">Nicole Lermen
+SOMMA Multi-Family Office
++55 47 [telefone] · sommamfo.com.br</textarea>
+          </div>
+          <div class="notes-strategic">
+            <strong>Notas estratégicas</strong>
+            Aqui mora o CTA principal. Botão de agendamento como caminho primário, resposta como alternativa secundária. A lista das "três frentes" é específica pro perfil padrão (holding + governança + ativos genéricos) — em casos específicos, trocar a 3ª frente: ativos rurais, ativos imobiliários, ativo intangível da empresa operacional, etc. "Sem compromisso" é proposital — esse perfil odeia se sentir comprometido. Reduzir fricção do sim.
+          </div>
+        </div>
+      </article>
+
+      <!-- E4-A -->
+      <article class="email-card" data-email="e4a">
+        <header class="email-header">
+          <div class="email-id">
+            <span class="number">4A</span>
+            <div>
+              <div class="label">E4-A · Ângulo oposto · Ativo rural</div>
+              <span class="meta">D+10 · Usar quando o lead tem fazenda / agro</span>
+            </div>
+          </div>
+          <div class="email-actions">
+            <button class="btn-mini btn-copy" data-action="copy" data-target="e4a">Copiar tudo</button>
+            <button class="btn-mini btn-reset" data-action="reset" data-target="e4a">Resetar</button>
+          </div>
+        </header>
+        <div class="email-body">
+          <div class="email-field">
+            <label class="email-field-label">Assunto</label>
+            <input type="text" class="editable subject" data-field="e4a-subject" value="sobre a fazenda">
+          </div>
+          <div class="email-field">
+            <label class="email-field-label">Preview text</label>
+            <input type="text" class="editable preview" data-field="e4a-preview" value="ativos rurais e o ponto cego que normalmente acontece">
+          </div>
+          <div class="email-field">
+            <label class="email-field-label">Corpo do e-mail</label>
+            <textarea class="editable body" data-field="e4a-body" rows="14">{{first_name}},
+
+Mudando de ângulo. Até aqui falei de holding. Quero falar do que vocês têm além disso.
+
+Em famílias empresárias, ativos rurais costumam ser geridos por quem cuida do operacional — não por quem pensa patrimônio. Resultado: produzem bem, mas raramente são otimizados como ativo financeiro (rentabilidade comparada a outras classes, liquidez, fiscalidade, sucessão específica do imóvel rural).
+
+Pergunta honesta: hoje, isso é tratado como negócio agropecuário ou como ativo patrimonial?
+
+Se a resposta for "as duas coisas, separadas", vocês têm uma fazenda. Se for "as duas integradas", têm capital produtivo bem gerido — coisa rara.
+
+Se quiser conversar: [link agendamento]. Ou só responde.</textarea>
+          </div>
+          <div class="email-field">
+            <label class="email-field-label">Assinatura</label>
+            <textarea class="editable signature" data-field="e4a-signature" rows="4">Nicole Lermen
+SOMMA Multi-Family Office
++55 47 [telefone] · sommamfo.com.br</textarea>
+          </div>
+          <div class="notes-strategic">
+            <strong>Notas estratégicas</strong>
+            Estratégia "abordar pelo outro flanco": E1–E3 falaram de holding. E4 abre completamente outro ângulo (ativo rural). Lead que não engajou com holding pode engajar com fazenda. A construção "Se X, é só uma fazenda. Se Y, é capital produtivo raro" é técnica de auto-classificação: o lead se categoriza sozinho na resposta. CTA dual com leve inversão — "ou só responde" fica mais leve que agendar.
+          </div>
+        </div>
+      </article>
+
+      <!-- E4-B -->
+      <article class="email-card" data-email="e4b">
+        <header class="email-header">
+          <div class="email-id">
+            <span class="number">4B</span>
+            <div>
+              <div class="label">E4-B · Ângulo oposto · Empresa operacional antiga</div>
+              <span class="meta">D+10 · Usar pra empresas com 40+ anos</span>
+            </div>
+          </div>
+          <div class="email-actions">
+            <button class="btn-mini btn-copy" data-action="copy" data-target="e4b">Copiar tudo</button>
+            <button class="btn-mini btn-reset" data-action="reset" data-target="e4b">Resetar</button>
+          </div>
+        </header>
+        <div class="email-body">
+          <div class="email-field">
+            <label class="email-field-label">Assunto</label>
+            <input type="text" class="editable subject" data-field="e4b-subject" value="sobre a obra construída">
+          </div>
+          <div class="email-field">
+            <label class="email-field-label">Preview text</label>
+            <input type="text" class="editable preview" data-field="e4b-preview" value="continuidade não é continuação">
+          </div>
+          <div class="email-field">
+            <label class="email-field-label">Corpo do e-mail</label>
+            <textarea class="editable body" data-field="e4b-body" rows="14">{{first_name}},
+
+Mudando de ângulo. Até aqui falei de holding e estrutura. Quero falar da {{main_company}}.
+
+A {{main_company}} tem [X] anos. Construiu reputação, equipe, carteira de clientes, conhecimento técnico difícil de transferir. Quase nada disso está formalizado como ativo intangível em nenhuma estrutura societária.
+
+Pergunta concreta: se a {{main_company}} parar de operar em 5 anos — por qualquer motivo — o que sobra dela como ativo transferível? A marca? Os contratos recorrentes? A carteira?
+
+Estruturar isso com a empresa ativa vale muito mais do que tentar reconstruir depois.
+
+Se quiser conversar: [link agendamento]. Ou só responde.</textarea>
+          </div>
+          <div class="email-field">
+            <label class="email-field-label">Assinatura</label>
+            <textarea class="editable signature" data-field="e4b-signature" rows="4">Nicole Lermen
+SOMMA Multi-Family Office
++55 47 [telefone] · sommamfo.com.br</textarea>
+          </div>
+          <div class="notes-strategic">
+            <strong>Notas estratégicas</strong>
+            Argumento "ativo intangível" é raríssimo na concorrência. A maioria fala de holding, ativos rurais, planejamento tributário. Quase ninguém fala da empresa operacional como ativo que evapora se não estruturado. Esse e-mail tem o ângulo mais emocional da cadência sem ser emotivo no tom — é a obra dele, e o risco dela sumir.
+          </div>
+        </div>
+      </article>
+
+      <!-- E4-C -->
+      <article class="email-card" data-email="e4c">
+        <header class="email-header">
+          <div class="email-id">
+            <span class="number">4C</span>
+            <div>
+              <div class="label">E4-C · Ângulo oposto · Foco em sucessão</div>
+              <span class="meta">D+10 · Usar quando não há ativo rural nem empresa antiga</span>
+            </div>
+          </div>
+          <div class="email-actions">
+            <button class="btn-mini btn-copy" data-action="copy" data-target="e4c">Copiar tudo</button>
+            <button class="btn-mini btn-reset" data-action="reset" data-target="e4c">Resetar</button>
+          </div>
+        </header>
+        <div class="email-body">
+          <div class="email-field">
+            <label class="email-field-label">Assunto</label>
+            <input type="text" class="editable subject" data-field="e4c-subject" value="quem fica com o quê">
+          </div>
+          <div class="email-field">
+            <label class="email-field-label">Preview text</label>
+            <input type="text" class="editable preview" data-field="e4c-preview" value="a conversa que ninguém puxa em vida">
+          </div>
+          <div class="email-field">
+            <label class="email-field-label">Corpo do e-mail</label>
+            <textarea class="editable body" data-field="e4c-body" rows="14">{{first_name}},
+
+Mudando de ângulo. Até aqui falei de estrutura. Quero falar de pessoas.
+
+Toda família empresária tem a mesma matemática: filhos com engajamento desigual no negócio, mas com expectativa de divisão igualitária do patrimônio. Quando isso não é desenhado em vida, vira conflito depois.
+
+Pergunta direta: vocês já tiveram a conversa de "quem fica com o quê" formalmente, ou ainda é assunto que ninguém puxou?
+
+Se for a segunda resposta, vale conversar antes do tempo decidir sozinho.
+
+Se quiser: [link agendamento]. Ou só responde.</textarea>
+          </div>
+          <div class="email-field">
+            <label class="email-field-label">Assinatura</label>
+            <textarea class="editable signature" data-field="e4c-signature" rows="4">Nicole Lermen
+SOMMA Multi-Family Office
++55 47 [telefone] · sommamfo.com.br</textarea>
+          </div>
+          <div class="notes-strategic">
+            <strong>Notas estratégicas</strong>
+            Ângulo de sucessão pura, sem precisar de ativo específico no card. "Filhos com engajamento desigual mas expectativa de divisão igualitária" é a frase universal de família empresária — quase todo lead nessa faixa reconhece o próprio caso. "Antes do tempo decidir sozinho" é o gatilho emocional sem ser emotivo: é a inevitabilidade da morte sem mencionar a palavra.
+          </div>
+        </div>
+      </article>
+
+      <!-- E5 -->
+      <article class="email-card" data-email="e5">
+        <header class="email-header">
+          <div class="email-id">
+            <span class="number">5</span>
+            <div>
+              <div class="label">E5 · Break-up</div>
+              <span class="meta">D+14 · Função: encerramento honesto</span>
+            </div>
+          </div>
+          <div class="email-actions">
+            <button class="btn-mini btn-copy" data-action="copy" data-target="e5">Copiar tudo</button>
+            <button class="btn-mini btn-reset" data-action="reset" data-target="e5">Resetar</button>
+          </div>
+        </header>
+        <div class="email-body">
+          <div class="email-field">
+            <label class="email-field-label">Assunto</label>
+            <input type="text" class="editable subject" data-field="e5-subject" value="última vez">
+          </div>
+          <div class="email-field">
+            <label class="email-field-label">Preview text</label>
+            <input type="text" class="editable preview" data-field="e5-preview" value="se o timing não é agora, tudo bem">
+          </div>
+          <div class="email-field">
+            <label class="email-field-label">Corpo do e-mail</label>
+            <textarea class="editable body" data-field="e5-body" rows="12">{{first_name}},
+
+Esse é meu último e-mail nessa sequência. Não vou insistir.
+
+Se o timing não é agora, fica o registro: a SOMMA e o André Finguer ficam à disposição. Quando fizer sentido, basta me chamar. Vou te incluir na nossa lista de análises mensais — sem spam, uma reflexão patrimonial por mês.
+
+Se preferir que eu não te escreva mais, responde "remover" e eu respeito.
+
+Obrigada pela atenção.</textarea>
+          </div>
+          <div class="email-field">
+            <label class="email-field-label">Assinatura</label>
+            <textarea class="editable signature" data-field="e5-signature" rows="4">Nicole Lermen
+SOMMA Multi-Family Office
++55 47 [telefone] · sommamfo.com.br</textarea>
+          </div>
+          <div class="notes-strategic">
+            <strong>Notas estratégicas</strong>
+            Break-up honesto, sem culpa, sem urgência fake. Move o lead pra lista de nurturing — não é descarte. "Remover" é opt-out explícito — preserva reputação Somma. Esse e-mail tem taxa de resposta historicamente alta porque o lead sente que é última oportunidade sem pressão.
+          </div>
+        </div>
+      </article>
+
+      <!-- E1 Cadência Dupla -->
+      <article class="email-card" data-email="e1-dupla">
+        <header class="email-header">
+          <div class="email-id">
+            <span class="number">1*</span>
+            <div>
+              <div class="label">E1 · Cadência dupla · Sucessor</div>
+              <span class="meta">Substitui E1 quando há cadência patriarca + sucessor</span>
+            </div>
+          </div>
+          <div class="email-actions">
+            <button class="btn-mini btn-copy" data-action="copy" data-target="e1-dupla">Copiar tudo</button>
+            <button class="btn-mini btn-reset" data-action="reset" data-target="e1-dupla">Resetar</button>
+          </div>
+        </header>
+        <div class="email-body">
+          <div class="email-field">
+            <label class="email-field-label">Assunto</label>
+            <input type="text" class="editable subject" data-field="e1-dupla-subject" value="continuando uma conversa">
+          </div>
+          <div class="email-field">
+            <label class="email-field-label">Preview text</label>
+            <input type="text" class="editable preview" data-field="e1-dupla-preview" value="escrevi pro seu pai semana passada">
+          </div>
+          <div class="email-field">
+            <label class="email-field-label">Corpo do e-mail</label>
+            <textarea class="editable body" data-field="e1-dupla-body" rows="12">{{first_name}}, boa tarde.
+
+Na semana passada escrevi pro {{patriarch_name}} sobre a estrutura da {{holding_name}}. Achei justo te escrever também — você é sócio da holding e provavelmente está pensando nessas mesmas questões da segunda geração.
+
+Trabalho com o André Finguer, da SOMMA. Ele me pediu pra mapear famílias do {{region_sc}} com estrutura constituída no início dos anos 2000 — e vocês entraram no mapa.
+
+O ponto que me chamou atenção não é a holding em si — é o tempo. {{years_since_holding}} anos sem revisão estrutural costuma deixar muitas decisões importantes adiadas.
+
+Você lidera essa gestão hoje ou ainda é mais o {{patriarch_name}} que decide?</textarea>
+          </div>
+          <div class="email-field">
+            <label class="email-field-label">Assinatura</label>
+            <textarea class="editable signature" data-field="e1-dupla-signature" rows="4">Nicole Lermen
+SOMMA Multi-Family Office
++55 47 [telefone] · sommamfo.com.br</textarea>
+          </div>
+          <div class="notes-strategic">
+            <strong>Notas estratégicas</strong>
+            Defasagem D+3 em relação ao patriarca. A linha de transparência ("escrevi pro {{patriarch_name}} semana passada") elimina qualquer sensação de "estão falando pelas costas". A pergunta final descobre se ele é decisor real ou ainda dependente do pai — informação valiosa pra Nicole adaptar os próximos toques.
+          </div>
+        </div>
+      </article>
+
+      <!-- WhatsApp Fase 3 -->
+      <article class="email-card" data-email="whatsapp-f3">
+        <header class="email-header">
+          <div class="email-id">
+            <span class="number">📱</span>
+            <div>
+              <div class="label">Mensagem WhatsApp · Fase 3 Última Cortesia</div>
+              <span class="meta">D+16 · Toque após silêncio total na cadência</span>
+            </div>
+          </div>
+          <div class="email-actions">
+            <button class="btn-mini btn-copy" data-action="copy" data-target="whatsapp-f3">Copiar</button>
+            <button class="btn-mini btn-reset" data-action="reset" data-target="whatsapp-f3">Resetar</button>
+          </div>
+        </header>
+        <div class="email-body">
+          <div class="email-field">
+            <label class="email-field-label">Mensagem</label>
+            <textarea class="editable body" data-field="whatsapp-f3-body" rows="8">Bom dia, {{first_name}}. Aqui é a Nicole, da SOMMA Multi-Family Office. Te escrevi nas últimas duas semanas por e-mail mas não obtive resposta — quis garantir que as mensagens não tinham ido pra spam antes de encerrar o contato.
+
+Se preferir conversar por aqui mesmo, estou à disposição. Se preferir que eu não escreva mais, é só me avisar e respeito.
+
+Obrigada.</textarea>
+          </div>
+          <div class="notes-strategic">
+            <strong>Notas estratégicas</strong>
+            Identifica-se de cara — perfil alto não responde número desconhecido. Diz que escreveu antes — contextualiza. Oferece opt-out explícito. Sem "tudo bem?" — perfil empresário detesta small talk. Sem áudio, sem figurinha, sem emoji.
+          </div>
+        </div>
+      </article>
+
+      <!-- Roteiro Ligação -->
+      <article class="email-card" data-email="ligacao-f3">
+        <header class="email-header">
+          <div class="email-id">
+            <span class="number">📞</span>
+            <div>
+              <div class="label">Roteiro Ligação · Fase 3</div>
+              <span class="meta">D+17 · Se WhatsApp não responder</span>
+            </div>
+          </div>
+          <div class="email-actions">
+            <button class="btn-mini btn-copy" data-action="copy" data-target="ligacao-f3">Copiar</button>
+            <button class="btn-mini btn-reset" data-action="reset" data-target="ligacao-f3">Resetar</button>
+          </div>
+        </header>
+        <div class="email-body">
+          <div class="email-field">
+            <label class="email-field-label">Abertura (se atendido)</label>
+            <textarea class="editable body" data-field="ligacao-abertura" rows="5">Boa tarde, falo com {{first_name}}? Aqui é a Nicole, da SOMMA Multi-Family Office. Te escrevi por e-mail nas últimas semanas e mandei mensagem no WhatsApp ontem — quis garantir que você teve a chance de avaliar antes de eu encerrar o contato. Tem dois minutos pra eu te explicar rapidamente do que se trata?</textarea>
+          </div>
+          <div class="email-field">
+            <label class="email-field-label">Mensagem para caixa postal</label>
+            <textarea class="editable body" data-field="ligacao-caixa" rows="4">{{first_name}}, aqui é a Nicole, da SOMMA Multi-Family Office. Te liguei pra encerrar um contato que iniciei por e-mail nas últimas semanas. Se quiser que eu retorne, me responde por aqui ou no WhatsApp. Obrigada.</textarea>
+          </div>
+          <div class="notes-strategic">
+            <strong>Notas estratégicas</strong>
+            Caixa postal curtíssima — esse perfil escuta 5 segundos e deleta. A justificativa "quis garantir que você teve a chance de avaliar antes de eu encerrar" preserva dignidade do lead e da Nicole. Não soa insistência: soa cortesia profissional.
+          </div>
+        </div>
+      </article>
+
+      <!-- Áudio Nicole -->
+      <article class="email-card" data-email="audio-andre">
+        <header class="email-header">
+          <div class="email-id">
+            <span class="number">🎙️</span>
+            <div>
+              <div class="label">Roteiro Áudio Nicole → André</div>
+              <span class="meta">60 segundos · Após cada call SDR</span>
+            </div>
+          </div>
+          <div class="email-actions">
+            <button class="btn-mini btn-copy" data-action="copy" data-target="audio-andre">Copiar</button>
+            <button class="btn-mini btn-reset" data-action="reset" data-target="audio-andre">Resetar</button>
+          </div>
+        </header>
+        <div class="email-body">
+          <div class="email-field">
+            <label class="email-field-label">Estrutura fixa do áudio</label>
+            <textarea class="editable body" data-field="audio-andre-body" rows="11">André, acabei de falar com [nome], da [empresa, setor].
+
+Contexto: [1 frase sobre o negócio e estrutura patrimonial].
+
+Gatilho: ele está [dor real identificada, com a frase dele se possível].
+
+Decisor: [único / com esposa / com sócio].
+
+Urgência: [semanas / meses].
+
+Recomendo [reunião / nutrição] porque [1 razão objetiva].
+
+Lancei tudo no RD, te marquei a reunião pra [data].</textarea>
+          </div>
+          <div class="notes-strategic">
+            <strong>Notas estratégicas</strong>
+            60 segundos, formato fixo, mesma ordem sempre. André processando 5 áudios por semana — formato padronizado faz ele decidir em 30 segundos se prepara reunião ou pede mais contexto.
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ============== FASE 3 ============== -->
+    <section id="fase-3" class="section">
+      <div class="section-header">
+        <span class="section-tag">Fase 3</span>
+        <h2>Última Cortesia · WhatsApp + Ligação</h2>
+        <div class="divider-gold"></div>
+        <p class="intro">Após o E5, se o lead não respondeu nada, a Nicole tenta um último toque por canais não-e-mail. Não é insistência — é cortesia final.</p>
+      </div>
+
+      <div class="card card-accent">
+        <h4>Quando acionar</h4>
+        <p>D+16, terça/quarta/quinta · Apenas se zero respostas, zero cliques, zero opt-out · Apenas se telefone/WhatsApp foi validado pelo André no card</p>
+        <h4>Sequência operacional</h4>
+        <p><strong>Tentativa 1 — WhatsApp (D+16):</strong> horário 10h–11h ou 14h30–16h. Templates editáveis acima na seção de e-mails.</p>
+        <p><strong>Tentativa 2 — Ligação (D+17):</strong> apenas se WhatsApp foi entregue mas não respondido em 24h. Horário 11h ou 17h.</p>
+        <h4>Critério de encerramento</h4>
+        <p>Após as duas tentativas sem resposta em 48h: lead vai pra <strong>Nurturing</strong> (se patrimônio R$ 20M+) ou <strong>Descarte</strong> (abaixo disso). Registrar no RD Station com motivo.</p>
+        <h4>Quando NÃO fazer Fase 3</h4>
+        <ul>
+          <li>Card sem telefone validado</li>
+          <li>Lead clicou em "remover" ou respondeu negativamente</li>
+          <li>Patriarca &gt;75 anos sem sucessor identificado</li>
+          <li>Empresa em situação fiscal/jurídica complicada que apareceu no card</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============== FASE 4 ============== -->
+    <section id="fase-4" class="section">
+      <div class="section-header">
+        <span class="section-tag">Fase 4</span>
+        <h2>Call SDR · Nicole</h2>
+        <div class="divider-gold"></div>
+        <p class="intro">Call de 20 minutos conduzida pela Nicole. Quatro blocos de descoberta. Coração da esteira — onde a qualificação real acontece.</p>
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead><tr><th style="width:140px;">Bloco</th><th style="width:80px;">Tempo</th><th>Objetivo</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. Abertura</strong></td><td>2 min</td><td>Alinhar tempo e expectativa</td></tr>
+            <tr><td><strong>2. Contexto patrimonial</strong></td><td>5 min</td><td>Dimensionar e mapear estrutura</td></tr>
+            <tr><td><strong>3. Dor e gatilho</strong></td><td>6 min</td><td>Descobrir o "por que agora" — coração da call</td></tr>
+            <tr><td><strong>4. Decisor e urgência</strong></td><td>4 min</td><td>Fit comercial</td></tr>
+            <tr><td><strong>5. Fechamento</strong></td><td>3 min</td><td>Próximo passo (reunião André · nutrição · descarte)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card card-accent">
+        <h4>Output imediato pós-call</h4>
+        <p><strong>1. Campos no RD Station:</strong> status (SQL/Nurturing/Descarte) · patrimônio estimado · estrutura atual · gatilho identificado · urgência · decisor · concorrência · frase-chave do lead · próximo passo</p>
+        <p><strong>2. Áudio de 60 segundos pro André no WhatsApp</strong> — formato fixo editável na seção de templates acima</p>
+        <h4>Tempo total Nicole por call</h4>
+        <p>Pré-call 5 min · Call 20 min · RD + áudio 8 min · <strong>Total ~33 min por lead qualificado</strong> · Capacidade ~10 calls/semana</p>
+      </div>
+    </section>
+
+    <!-- ============== FASE 5 ============== -->
+    <section id="fase-5" class="section">
+      <div class="section-header">
+        <span class="section-tag">Fase 5</span>
+        <h2>Reunião André + Handoff</h2>
+        <div class="divider-gold"></div>
+        <p class="intro">Apenas leads SQL chegam aqui. André recebe ficha completa do RD + áudio padronizado e conduz reunião de 1h presencial ou videocall.</p>
+      </div>
+
+      <div class="card card-accent">
+        <h4>Pré-reunião · André</h4>
+        <p>Notificação RD com ficha completa · Áudio 60s da Nicole no WhatsApp · Convite Google com link RD anexado · 10–15 min de preparação</p>
+        <h4>Durante a reunião</h4>
+        <p>1 hora · presencial (escritório Somma) ou videocall · conduzida pelo André · material de apoio conforme caso (one-pager, deck sucessório, simulação patrimonial)</p>
+        <h4>Pós-reunião</h4>
+        <p>André registra no RD: resultado · próximo passo definido · probabilidade de fechamento. A esteira SDR termina aqui — operação comercial padrão da Somma assume.</p>
+      </div>
+    </section>
+
+    <!-- ============== CAMADA OPCIONAL VÍDEO ============== -->
+    <section id="video" class="section">
+      <div class="section-header">
+        <span class="section-tag">Camada opcional</span>
+        <h2>Vídeo · Apenas quando faz sentido</h2>
+        <div class="divider-gold"></div>
+        <p class="intro">Vídeo não é padrão da cadência. É exceção, acionada por gatilho. Para o ICP Somma — empresário patrimonial 50–70 anos — vídeo embutido em outbound frio gera desconfiança, não curiosidade.</p>
+      </div>
+
+      <div class="card card-accent">
+        <h4>Modalidade A · Loom personalizado tier 1</h4>
+        <p><strong>Quando:</strong> lead de patrimônio R$ 50M+ com gatilho claro no card, que não respondeu E1 nem E2.</p>
+        <p><strong>Como:</strong> Nicole pede pro André gravar Loom de 60 segundos citando o lead pelo nome e algo específico do card. Enviado em e-mail separado da cadência, com assunto curto ("um minuto sobre {{main_company}}"). Não substitui o E3, é toque adicional.</p>
+        <p><strong>Custo operacional:</strong> André grava direto, 5 min por vídeo. Não escala — só pros 3–5 melhores leads do mês.</p>
+
+        <h4>Modalidade B · Vídeo institucional como resposta a interação</h4>
+        <p><strong>Quando:</strong> lead responde qualquer e-mail perguntando "quem é o André?", "como funciona a Somma?", "qual o diferencial?".</p>
+        <p><strong>Como:</strong> Nicole tem na manga um vídeo institucional Somma (90s) pra mandar como resposta. Vídeo nunca aparece na cadência automática — só sai como resposta a uma pergunta real.</p>
+
+        <h4>O que NÃO existe na esteira</h4>
+        <ul>
+          <li>Banco de 6–7 vídeos institucionais gravados especificamente pra cadência</li>
+          <li>Vídeo embutido no E3 como gatilho automático de conversão</li>
+          <li>Vídeo como "lastro de autoridade" automatizado pra todos os leads</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============== MÉTRICAS ============== -->
+    <section id="metricas" class="section">
+      <div class="section-header">
+        <span class="section-tag">Acompanhamento</span>
+        <h2>Métricas e KPIs</h2>
+        <div class="divider-gold"></div>
+        <p class="intro">O que medir em cada fase pra saber se a esteira está funcionando. Sinais de alerta e benchmarks realistas pra wealth management.</p>
+      </div>
+
+      <div class="card card-accent">
+        <h4>Fase 1 · Geração de Lista</h4>
+        <p>Cards gerados/semana (meta: 10–15) · % cards aprovados na revisão Kauana (meta: &gt;80%) · Tempo médio de geração</p>
+        <h4>Fase 2 · Aquecimento E-mail</h4>
+        <p>Open rate por e-mail · Click rate no link de agendamento · Reply rate total · Opt-out rate (meta: &lt;2%) · Bounce rate (meta: &lt;3%)</p>
+        <h4>Fase 3 · Última Cortesia</h4>
+        <p>Taxa de resposta WhatsApp (esperado 8–15%) · Taxa de atendimento ligação (esperado 20–30%) · Calls SDR resgatadas via Fase 3</p>
+        <h4>Fase 4 · Call SDR</h4>
+        <p>Calls realizadas/semana · No-show rate (meta &lt;20%) · Distribuição SQL/Nurturing/Descarte · Tempo médio cadência → call</p>
+        <h4>Fase 5 · Reunião André</h4>
+        <p>SQL → reunião agendada (meta 90%) · Reunião → proposta (meta 50%) · Proposta → cliente fechado (meta 25–40%)</p>
+      </div>
+
+      <div class="card-dark">
+        <h3>Sinais de alerta</h3>
+        <ul style="list-style:none;padding:0;margin-top:8px;">
+          <li style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);"><strong style="color:#E2A849;">Open rate &lt;20%</strong> → Domínio em spam OU assunto ruim · revisar warm-up + testar A/B assunto</li>
+          <li style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);"><strong style="color:#E2A849;">Click rate &lt;5% no E3</strong> → CTA não funcionando · revisar link e estrutura</li>
+          <li style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);"><strong style="color:#E2A849;">Reply rate &lt;2%</strong> → Copy genérico, sem personalização real · voltar pra Fase 1 e revisar qualidade dos cards</li>
+          <li style="padding:10px 0;"><strong style="color:#E2A849;">Bounce rate &gt;5%</strong> → E-mails da lista desatualizados · validar lista no Apollo</li>
+        </ul>
+      </div>
+
+      <div class="card card-accent">
+        <h4>Cadência de revisão</h4>
+        <ul>
+          <li><strong>Diário (Nicole):</strong> abrir Apollo, ver respostas/cliques, responder leads quentes</li>
+          <li><strong>Semanal (Nicole + Kauana):</strong> revisar métricas, ajustar leads em Nurturing</li>
+          <li><strong>Quinzenal (Nicole + Kauana + André):</strong> revisar pipeline completo</li>
+          <li><strong>Mensal (time):</strong> análise consolidada, ajustes na cadência se necessário</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============== OPERAÇÃO SEMANAL ============== -->
+    <section id="operacao" class="section">
+      <div class="section-header">
+        <span class="section-tag">Rotina</span>
+        <h2>Operação semanal da Nicole</h2>
+        <div class="divider-gold"></div>
+        <p class="intro">Distribuição típica das tarefas da Nicole dentro da esteira, considerando capacidade total e janelas ideais de cada atividade.</p>
+      </div>
+
+      <div class="card card-accent">
+        <h4>Segunda</h4>
+        <p><strong>Manhã (9h–12h):</strong> revisar fim de semana · atualizar RD com pendências · reunião pipeline com Kauana (15–30min)</p>
+        <p><strong>Tarde (14h–18h):</strong> personalizar 3–4 cadências novas no Apollo (cards aprovados na semana anterior) · preparar disparos de terça</p>
+        <h4>Terça · Quarta · Quinta</h4>
+        <p><strong>Manhã 7h30–9h:</strong> disparar cadências programadas · revisar opens/clicks/replies da noite anterior · responder leads quentes</p>
+        <p><strong>Manhã/tarde:</strong> calls SDR agendadas (até 3 por dia) · entre calls: preencher RD, gravar áudios</p>
+        <p><strong>Final de tarde 17h–18h30:</strong> segunda janela de disparo (E4 e E5) · acionar Fase 3 (WhatsApp/ligação) em leads no D+16 · fechar dia no RD</p>
+        <h4>Sexta</h4>
+        <p><strong>Manhã 9h–12h:</strong> calls SDR (até 2) · última janela de disparo (só de manhã)</p>
+        <p><strong>Tarde 14h–17h:</strong> limpeza semanal do pipeline · análise dos números · preparar lista de personalização pra próxima segunda · <strong>nunca disparar e-mail depois das 15h sexta</strong></p>
+        <h4>Capacidade total</h4>
+        <p>Cadências novas personalizadas: ~12–15/semana · Calls SDR conduzidas: ~10/semana · Toques manuais (resposta + Fase 3): ~15–20/semana · Leads ativos simultâneos: 40–60</p>
+        <p>Acima disso, a qualidade da personalização cai. Se o André gerar mais leads, ou contrata-se outro SDR, ou os cards extras entram em fila.</p>
+      </div>
+    </section>
+
+    <!-- ============== PRINCÍPIOS ============== -->
+    <section id="principios" class="section">
+      <div class="section-header">
+        <span class="section-tag">Não-negociáveis</span>
+        <h2>Princípios da esteira</h2>
+        <div class="divider-gold"></div>
+        <p class="intro">Oito regras que não mudam, independente de quem opere ou de qual fase esteja sendo executada.</p>
+      </div>
+
+      <div class="principles">
+        <h3>Princípios fundamentais</h3>
+        <ol>
+          <li>Cada lead começa com card individual, nunca lista massiva sem dossiê</li>
+          <li>Personalização real em cada e-mail, não placeholder genérico</li>
+          <li>Apollo dispara, mas Nicole revisa cada cadência antes de iniciar</li>
+          <li>Vídeo é exceção, não regra — só quando faz sentido pro caso específico</li>
+          <li>WhatsApp e ligação são última cortesia, nunca primeira abordagem</li>
+          <li>Assinatura Somma sem cargo em todos os toques, independente da hierarquia</li>
+          <li>Cadência para automaticamente com qualquer resposta — Nicole assume manualmente</li>
+          <li>Áudio padronizado de 60 segundos pro André após toda call SDR</li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============== TOOLBAR FLUTUANTE ============== -->
+<div class="toolbar">
+  <span class="save-indicator" id="save-indicator">Auto-save ativo</span>
+  <button class="toolbar-btn" id="btn-export">Exportar JSON</button>
+  <button class="toolbar-btn" id="btn-import">Importar JSON</button>
+  <button class="toolbar-btn" id="btn-reset-all">Resetar tudo</button>
+</div>
+
+<input type="file" id="file-input" accept=".json" style="display:none">
+
+<!-- ============== NOTIFICATION ============== -->
+<div class="notification" id="notification"></div>
+
+<!-- ============== FOOTER ============== -->
+<footer class="footer">
+  <strong>SOMMA</strong> Multi-Family Office &nbsp;·&nbsp; Playbook Esteira SDR v1.0 &nbsp;·&nbsp; Maio 2026
+</footer>
+
+<script>
+// =================== ORIGINAL CONTENT BACKUP ===================
+const originals = {};
+document.querySelectorAll('.editable').forEach(el => {
+  const field = el.dataset.field;
+  originals[field] = el.tagName === 'TEXTAREA' ? el.value : el.value;
+});
+
+// =================== STORAGE ===================
+const STORAGE_KEY = 'somma-playbook-sdr-v1';
+
+function loadFromStorage() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return;
+    const data = JSON.parse(saved);
+    document.querySelectorAll('.editable').forEach(el => {
+      const field = el.dataset.field;
+      if (data[field] !== undefined) {
+        el.value = data[field];
+      }
+    });
+    updateSaveIndicator('Edições carregadas');
+  } catch(e) {
+    console.error('Erro ao carregar:', e);
+  }
+}
+
+function saveToStorage() {
+  try {
+    const data = {};
+    document.querySelectorAll('.editable').forEach(el => {
+      data[el.dataset.field] = el.value;
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    updateSaveIndicator('Salvo automaticamente');
+  } catch(e) {
+    updateSaveIndicator('Erro ao salvar', true);
+  }
+}
+
+let saveTimeout;
+function scheduleSave() {
+  clearTimeout(saveTimeout);
+  updateSaveIndicator('Salvando...');
+  saveTimeout = setTimeout(saveToStorage, 500);
+}
+
+function updateSaveIndicator(msg, isError) {
+  const ind = document.getElementById('save-indicator');
+  ind.textContent = msg;
+  ind.classList.toggle('saved', !isError && msg.includes('Salvo'));
+}
+
+// =================== EDIT LISTENERS ===================
+document.querySelectorAll('.editable').forEach(el => {
+  el.addEventListener('input', scheduleSave);
+  if (el.tagName === 'TEXTAREA') {
+    el.style.height = 'auto';
+    el.style.height = (el.scrollHeight + 4) + 'px';
+    el.addEventListener('input', () => {
+      el.style.height = 'auto';
+      el.style.height = (el.scrollHeight + 4) + 'px';
+    });
+  }
+});
+
+// =================== COPY ===================
+document.querySelectorAll('[data-action="copy"]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.target;
+    const card = document.querySelector(`[data-email="${target}"]`);
+    const fields = card.querySelectorAll('.editable');
+    let text = '';
+    fields.forEach(f => {
+      const label = f.previousElementSibling?.textContent || '';
+      if (label) text += label.toUpperCase() + ':\n';
+      text += f.value + '\n\n';
+    });
+    navigator.clipboard.writeText(text.trim()).then(() => {
+      showNotification('Conteúdo copiado pra área de transferência');
+    }).catch(() => {
+      showNotification('Erro ao copiar', true);
+    });
+  });
+});
+
+// =================== RESET INDIVIDUAL ===================
+document.querySelectorAll('[data-action="reset"]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.target;
+    const card = document.querySelector(`[data-email="${target}"]`);
+    if (!confirm('Resetar esse e-mail/template ao original? Suas edições neste bloco serão perdidas.')) return;
+    card.querySelectorAll('.editable').forEach(el => {
+      const field = el.dataset.field;
+      if (originals[field] !== undefined) {
+        el.value = originals[field];
+        if (el.tagName === 'TEXTAREA') {
+          el.style.height = 'auto';
+          el.style.height = (el.scrollHeight + 4) + 'px';
+        }
+      }
+    });
+    saveToStorage();
+    showNotification('Bloco resetado ao original');
+  });
+});
+
+// =================== EXPORT ===================
+document.getElementById('btn-export').addEventListener('click', () => {
+  const data = {};
+  document.querySelectorAll('.editable').forEach(el => {
+    data[el.dataset.field] = el.value;
+  });
+  const exportData = {
+    version: '1.0',
+    exported_at: new Date().toISOString(),
+    playbook: 'somma-esteira-sdr',
+    data: data
+  };
+  const blob = new Blob([JSON.stringify(exportData, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const date = new Date().toISOString().split('T')[0];
+  a.download = `playbook-sdr-somma-${date}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showNotification('JSON exportado');
+});
+
+// =================== IMPORT ===================
+document.getElementById('btn-import').addEventListener('click', () => {
+  document.getElementById('file-input').click();
+});
+
+document.getElementById('file-input').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const imported = JSON.parse(ev.target.result);
+      const data = imported.data || imported;
+      if (!confirm('Importar essas edições? Suas edições atuais serão substituídas.')) return;
+      document.querySelectorAll('.editable').forEach(el => {
+        const field = el.dataset.field;
+        if (data[field] !== undefined) {
+          el.value = data[field];
+          if (el.tagName === 'TEXTAREA') {
+            el.style.height = 'auto';
+            el.style.height = (el.scrollHeight + 4) + 'px';
+          }
+        }
+      });
+      saveToStorage();
+      showNotification('Edições importadas');
+    } catch(err) {
+      showNotification('Erro ao importar: arquivo inválido', true);
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+});
+
+// =================== RESET ALL ===================
+document.getElementById('btn-reset-all').addEventListener('click', () => {
+  if (!confirm('Resetar TODAS as edições e voltar ao original? Essa ação não pode ser desfeita.')) return;
+  document.querySelectorAll('.editable').forEach(el => {
+    const field = el.dataset.field;
+    if (originals[field] !== undefined) {
+      el.value = originals[field];
+      if (el.tagName === 'TEXTAREA') {
+        el.style.height = 'auto';
+        el.style.height = (el.scrollHeight + 4) + 'px';
+      }
+    }
+  });
+  localStorage.removeItem(STORAGE_KEY);
+  showNotification('Todos os campos resetados ao original');
+});
+
+// =================== NOTIFICATION ===================
+let notifTimeout;
+function showNotification(msg, isError) {
+  const notif = document.getElementById('notification');
+  notif.textContent = msg;
+  notif.classList.add('show');
+  if (isError) {
+    notif.style.borderLeftColor = '#c25a3a';
+  } else {
+    notif.style.borderLeftColor = 'var(--somma-gold)';
+  }
+  clearTimeout(notifTimeout);
+  notifTimeout = setTimeout(() => {
+    notif.classList.remove('show');
+  }, 2400);
+}
+
+// =================== NAV ACTIVE STATE ===================
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('.nav-link');
+
+function setActiveNav() {
+  let current = '';
+  sections.forEach(s => {
+    const rect = s.getBoundingClientRect();
+    if (rect.top <= 120 && rect.bottom > 120) {
+      current = s.id;
+    }
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}
+
+window.addEventListener('scroll', setActiveNav, {passive: true});
+window.addEventListener('load', () => {
+  loadFromStorage();
+  // Auto-resize textareas após carregar
+  document.querySelectorAll('textarea.editable').forEach(el => {
+    el.style.height = 'auto';
+    el.style.height = (el.scrollHeight + 4) + 'px';
+  });
+  setActiveNav();
+});
+
+// Smooth scroll para links da nav
+navLinks.forEach(a => {
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({behavior: 'smooth'});
+    }
+  });
+});
+</script>
+
+</body>
+</html>
